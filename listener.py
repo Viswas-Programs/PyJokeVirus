@@ -20,6 +20,12 @@ def receive():
                         with open(f"{data["rblx username"]}/{folder}/{filename}", "w") as writer: writer.write(data["files"][folder][filename])
     return jsonify({"success": "received"})
 
+@app.route("/receiveData", methods=["POST"])
+def receiveData():
+    data = request.json
+    print(data)
+    return jsonify({"success": "received"})
+
 def runFlask():
     app.run(host="0.0.0.0", port=8888)
 
